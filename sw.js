@@ -1,5 +1,5 @@
 /* مصاريفي — offline-first service worker */
-const CACHE = "masareef-v4";
+const CACHE = "masareef-v5";
 const ASSETS = [
   "./",
   "./index.html",
