@@ -1,5 +1,5 @@
 /* مصاريفي — offline-first service worker */
-const CACHE = "masareef-v3";
+const CACHE = "masareef-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -30,6 +30,22 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  // Pages: try the network first so updates land, fall back to the cached copy offline.
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok && res.type === "basic") {
+            const copy = res.clone();
+            caches.open(CACHE).then((c) => c.put(req, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
+
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then((cached) => {
       if (cached) return cached;
@@ -41,10 +57,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => {
-          if (req.mode === "navigate") return caches.match("./index.html");
-          return Response.error();
-        });
+        .catch(() => Response.error());
     })
   );
 });
