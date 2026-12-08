@@ -143,8 +143,9 @@ input.amount:focus,input.date:focus{outline:none;border-color:var(--cyan);box-sh
 .quick{display:flex;gap:7px;flex-wrap:wrap}
 .quick button{min-height:34px;border-radius:999px;border:1px solid #CFE9F5;background:var(--tint);color:var(--cyan-deep);font-size:12px;font-weight:700;padding:0 12px;cursor:pointer}
 .quick button[aria-pressed="true"]{background:var(--cyan-deep);border-color:var(--cyan-deep);color:#fff}
-.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.chips .chip:last-child{grid-column:1/-1}
+.chips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.chips .chip{grid-column:span 2}
+.chips .chip:nth-last-child(-n+2){grid-column:span 3}
 .chip{min-height:50px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:var(--white);color:var(--body);font-size:12.5px;font-weight:700;padding:6px 10px;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4;transition:background .16s,color .16s,border-color .16s,transform .12s}
 .chip:active{transform:scale(.985)}
 .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(22,45,87,.16)}
@@ -444,7 +445,7 @@ var KEY="masareef.v1", BKKEY="masareef.lastBackup", SKEY="masareef.session", TKE
 var SUPA_URL="https://ezcjcowsmywfvdtedrqk.supabase.co";
 var SUPA_KEY="sb_publishable_GlUTJtYMpt9IZVRNK37myQ_UgIoMkfp";
 var session=null, syncing=false, syncState="idle", syncChain=null;
-var CATS=["زيارة مريض","إجراء تمريضي","مشتريات أدوات","مواصلات","إيجار/فواتير","سيتي","أخرى"];
+var CATS=["زيارة مريض","إجراء تمريضي","مشتريات أدوات","مواصلات","إيجار/فواتير","سيتي","أخرى","الامتياز"];
 var state={entries:[]}, rules=[], view="month", cur=null, editing=null, f={type:"in",cat:null,date:null};
 var $=function(id){return document.getElementById(id)};
 
